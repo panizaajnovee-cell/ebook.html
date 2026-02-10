@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Study eBook</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+.ebook {
+    max-width: 700px;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+h1, h2 {
+    color: #2c3e50;
+}
+
+p {
+    line-height: 1.7;
+    color: #333;
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #3498db;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+.page-number {
+    text-align: center;
+    margin-top: 10px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ebook">
+
+    <!-- PAGE 1 -->
+    <div class="page active">
+        <h1>Study Smart eBook</h1>
+        <p>Welcome to this study guide eBook. This book is designed to help students study smarter, not harder.</p>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page">
+        <h2>Page 2 – Why Studying Matters</h2>
+        <p>Studying builds knowledge, confidence, and skills that help you succeed in school and life.</p>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page">
+        <h2>Page 3 – Setting Study Goals</h2>
+        <p>Set clear goals before studying. Know what topic you want to learn and why.</p>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page">
+        <h2>Page 4 – Time Management</h2>
+        <p>Use a study schedule. Studying a little every day is better than cramming.</p>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="page">
+        <h2>Page 5 – Study Environment</h2>
+        <p>Choose a quiet, clean, and comfortable place to study.</p>
+    </div>
+
+    <!-- PAGE 6 -->
+    <div class="page">
+        <h2>Page 6 – Note Taking</h2>
+        <p>Write short and clear notes. Use bullet points and highlights.</p>
+    </div>
+
+    <!-- PAGE 7 -->
+    <div class="page">
+        <h2>Page 7 – Review Techniques</h2>
+        <p>Review your notes daily to help your memory.</p>
+    </div>
+
+    <!-- PAGE 8 -->
+    <div class="page">
+        <h2>Page 8 – Practice Tests</h2>
+        <p>Answer practice questions to check your understanding.</p>
+    </div>
+
+    <!-- PAGE 9 -->
+    <div class="page">
+        <h2>Page 9 – Staying Motivated</h2>
+        <p>Reward yourself after studying. Stay positive and focused.</p>
+    </div>
+
+    <!-- PAGE 10 -->
+    <div class="page">
+        <h2>Page 10 – Exam Day Tips</h2>
+        <p>Sleep well, eat healthy, and stay calm during exams.</p>
+    </div>
+
+    <!-- PAGE 11 -->
+    <div class="page">
+        <h2>Page 11 – Final Words</h2>
+        <p>Believe in yourself. Consistent effort leads to success. Good luck!</p>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevPage()">Previous</button>
+        <button onclick="nextPage()">Next</button>
+    </div>
+
+    <div class="page-number" id="pageNum">Page 1 of 11</div>
+
+</div>
+
+<script>
+let currentPage = 0;
+const pages = document.querySelectorAll(".page");
+const pageNum = document.getElementById("pageNum");
+
+function showPage(index) {
+    pages.forEach(p => p.classList.remove("active"));
+    pages[index].classList.add("active");
+    pageNum.innerText = `Page ${index + 1} of ${pages.length}`;
+}
+
+function nextPage() {
+    if (currentPage < pages.length - 1) {
+        currentPage++;
+        showPage(currentPage);
+    }
+}
+
+function prevPage() {
+    if (currentPage > 0) {
+        currentPage--;
+        showPage(currentPage);
+    }
+}
+</script>
+
+</body>
+</html>
